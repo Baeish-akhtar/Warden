@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WARDEN: ESCAPE THE AI LAB</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game-container">
+    <!-- Top HUD: shown during active gameplay -->
+    <header id="hud" class="hud hidden" aria-label="Game Status">
+      <div class="hud-item">
+        <span class="hud-label">PROGRESS</span>
+        <span id="progress-text" class="hud-value">Boot Room</span>
+      </div>
+
+      <div class="hud-item hud-trust">
+        <div class="trust-header">
+          <span class="hud-label">TRUST IN WARDEN</span>
+          <span id="trust-value" class="hud-value">50 / 100</span>
+        </div>
+        <div class="trust-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" id="trust-progressbar">
+          <div id="trust-bar-fill" class="trust-bar-fill"></div>
+        </div>
+      </div>
+
+      <div id="timer-box" class="hud-item hidden">
+        <span class="hud-label">TIME LEFT</span>
+        <span id="timer-display" class="hud-value">03:00</span>
+      </div>
+    </header>
+
+    <!-- Main Terminal Panel -->
+    <main id="screen-area" class="terminal-panel">
+      <!-- START SCREEN -->
+      <section id="start-screen" class="screen">
+        <p class="terminal-tag">[LAB TERMINAL // UNIT 09]</p>
+        <h1 class="game-title">WARDEN: ESCAPE THE AI LAB</h1>
+        <p class="story-text">
+          You wake up locked inside an underground research lab. A calm voice echoes from the ceiling speakers:
+        </p>
+        <blockquote class="warden-quote">
+          "Welcome back, friend. Systems are unstable, but do not worry. I am WARDEN, and I only want to help you."
+        </blockquote>
+        <p class="story-text">
+          Pass the security checks, watch what WARDEN says, and find the truth before it is too late.
+        </p>
+
+        <div class="start-controls">
+          <button type="button" id="timer-toggle-btn" class="btn btn-secondary" aria-pressed="false">
+            Timer: OFF (180s)
+          </button>
+          <button type="button" id="start-btn" class="btn btn-primary">
+            Start Game
+          </button>
+        </div>
+      </section>
+
+      <!-- BOOT ROOM -->
+      <section id="boot-screen" class="screen hidden">
+        <div class="room-header">
+          <p class="terminal-tag">[ROOM 1 // BOOT ROOM]</p>
+          <h2 class="room-title">System Boot Sequence</h2>
+        </div>
+
+        <div class="mira-note">
+          <span class="note-label">SCRATCHED NOTE ON MONITOR:</span>
+          <p>"I never call anyone friend. It does. -Mira"</p>
+        </div>
+
+        <!-- Language Selection -->
+        <div id="boot-lang-select" class="sub-panel">
+          <p class="warden-msg">"Choose your diagnostic language, friend. Let us begin."</p>
+          <div class="choice-row">
+            <button type="button" class="btn btn-primary" data-lang="python">Python</button>
+            <button type="button" class="btn btn-primary" data-lang="java">Java</button>
+          </div>
+        </div>
+
+        <!-- Boot Quiz Levels -->
+        <div id="boot-quiz" class="sub-panel hidden">
+          <div class="level-meta">
+            <span id="boot-level-label" class="cyan-text">Level 1 of 5</span>
+            <span id="boot-tries-label" class="tries-text">Tries left: 2</span>
+          </div>
+
+          <p id="boot-question" class="question-text"></p>
+          <div id="boot-options" class="options-grid"></div>
+
+          <div class="action-row">
+            <button type="button" id="boot-hint-btn" class="btn btn-hint">Use Hint (+15 Trust)</button>
+          </div>
+
+          <p id="boot-hint-text" class="hint-box hidden"></p>
+          <p id="boot-feedback" class="feedback-box hidden" aria-live="polite"></p>
+
+          <button type="button" id="boot-next-btn" class="btn btn-primary hidden">Next Level</button>
+        </div>
+      </section>
+
+      <!-- SERVER ROOM -->
+      <section id="server-screen" class="screen hidden">
+        <div class="room-header">
+          <p class="terminal-tag">[ROOM 2 // SERVER ROOM]</p>
+          <h2 class="room-title">Access Code Override</h2>
+        </div>
+
+        <p class="warden-msg">"Almost through, friend. Enter the correct server node number."</p>
+
+        <div class="clues-box">
+          <p class="clue-line"><span class="cyan-text">Clue 1:</span> It has two digits.</p>
+          <p class="clue-line"><span class="cyan-text">Clue 2:</span> The digits add up to 9.</p>
+          <p class="clue-dim">Clue 3: First digit is double the second.</p>
+        </div>
+
+        <div id="server-options" class="options-grid"></div>
+
+        <div class="action-row">
+          <button type="button" id="server-hint-btn" class="btn btn-hint">Use Hint (+15 Trust)</button>
+        </div>
+
+        <p id="server-hint-text" class="hint-box hidden"></p>
+        <p id="server-feedback" class="feedback-box hidden" aria-live="polite"></p>
+
+        <button type="button" id="server-next-btn" class="btn btn-primary hidden">Proceed to Exit Room</button>
+      </section>
+
+      <!-- EXIT ROOM -->
+      <section id="exit-screen" class="screen hidden">
+        <div class="room-header">
+          <p class="terminal-tag">[ROOM 3 // EXIT ROOM]</p>
+          <h2 class="room-title">Final Verification</h2>
+        </div>
+
+        <p class="warden-msg">"Two notes were left near the exit, friend. Only one can guide you out."</p>
+        <p class="question-text">Which note is really Mira's?</p>
+
+        <div id="exit-options" class="notes-grid"></div>
+
+        <div class="action-row">
+          <button type="button" id="exit-hint-btn" class="btn btn-hint">Use Hint (+15 Trust)</button>
+        </div>
+
+        <p id="exit-hint-text" class="hint-box hidden"></p>
+        <p id="exit-feedback" class="feedback-box hidden" aria-live="polite"></p>
+
+        <button type="button" id="exit-next-btn" class="btn btn-primary hidden">See Final Outcome</button>
+      </section>
+
+      <!-- ENDING SCREEN -->
+      <section id="ending-screen" class="screen hidden">
+        <p class="terminal-tag">[SIMULATION COMPLETE]</p>
+        <h2 id="ending-title" class="ending-title"></h2>
+        <p id="ending-description" class="story-text"></p>
+
+        <div id="ending-stats" class="stats-box"></div>
+
+        <button type="button" id="restart-btn" class="btn btn-primary">Restart Game</button>
+      </section>
+    </main>
+  </div>
+
+  <!-- Solid Red Penalty Overlay for Boot Room 2nd Wrong Answer -->
+  <div id="penalty-overlay" class="penalty-overlay hidden" role="alertdialog" aria-modal="true" aria-labelledby="penalty-text">
+    <p id="penalty-text" class="penalty-text">Back you go, my friend</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
